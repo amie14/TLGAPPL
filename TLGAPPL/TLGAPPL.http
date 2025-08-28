@@ -1,0 +1,6 @@
+@TLGAPPL_HostAddress = http://localhost:5075
+
+GET {{TLGAPPL_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

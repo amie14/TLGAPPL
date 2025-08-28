@@ -1,0 +1,70 @@
+﻿@page
+@model TLGAPP.Pages.Admin.SettingsModel
+@{
+    ViewData["Title"] = "USSD Settings";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            @* عرض رسالة النجاح بعد الحفظ *@
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="card">
+                <div class="card-header">
+                    Flexy USSD Command Configuration
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label asp-for="UssdSettings.Prefix" class="control-label">USSD Prefix</label>
+                        <input asp-for="UssdSettings.Prefix" class="form-control" />
+                        <span asp-validation-for="UssdSettings.Prefix" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="UssdSettings.ServiceCode" class="control-label">Service Code</label>
+                        <select asp-for="UssdSettings.ServiceCode" asp-items="Model.ServiceCodeOptions" class="form-control"></select>
+                        <span asp-validation-for="UssdSettings.ServiceCode" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="UssdSettings.Pin" class="control-label">PIN</label>
+                        <input asp-for="UssdSettings.Pin" class="form-control" type="password" />
+                        <span asp-validation-for="UssdSettings.Pin" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    Notification Settings
+                </div>
+                <div class="card-body">
+                    <div class="form-check">
+                        <input asp-for="UssdSettings.NotifyOnSuccess" type="checkbox" class="form-check-input" />
+                        <label class="form-check-label" asp-for="UssdSettings.NotifyOnSuccess">
+                            Send notification on SUCCESSFUL transactions
+                        </label>
+                    </div>
+                    <div class="form-check mt-2">
+                        <input asp-for="UssdSettings.NotifyOnFailure" type="checkbox" class="form-check-input" />
+                        <label class="form-check-label" asp-for="UssdSettings.NotifyOnFailure">
+                            Send notification on FAILED transactions
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Save Settings" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿@page
+@model TLGAPP.Pages.Admin.LoginModel
+@{
+    ViewData["Title"] = "Admin Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+    <style>
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f5f5;
+        }
+
+        .form-signin {
+            width: 100%;
+            max-width: 330px;
+            padding: 15px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body class="text-center">
+    <form class="form-signin" method="post">
+        @Html.AntiForgeryToken()
+
+        <h1 class="h3 mb-3 font-weight-normal">Admin Panel Login</h1>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger">@Model.ErrorMessage</div>
+        }
+
+        <label for="username" class="sr-only">Username</label>
+        @* --- التعديل هنا: إضافة name="Input.Username" --- *@
+        <input asp-for="Input.Username" name="Input.Username" type="text" id="username" class="form-control" placeholder="Username" required autofocus>
+
+        <label for="password" class="sr-only">Password</label>
+        @* --- التعديل هنا: إضافة name="Input.Password" --- *@
+        <input asp-for="Input.Password" name="Input.Password" type="password" id="password" class="form-control mt-2" placeholder="Password" required>
+
+        <button class="btn btn-lg btn-primary btn-block mt-3" type="submit">Sign in</button>
+    </form>
+</body>
+</html>

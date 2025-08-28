@@ -1,0 +1,86 @@
+﻿@page
+@model TLGAPP.Pages.Admin.TransactionsModel
+@{
+    ViewData["Title"] = "Transaction Log";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>Here you can see all the Flexy transactions performed by users.</p>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="SearchTerm" class="form-control" placeholder="Search by target phone, username, or user phone/email..." value="@Model.SearchTerm" />
+        <div class="input-group-append">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">All Transactions</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>User</th>
+                        <th>Target Phone</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.TransactionList.Any())
+                    {
+                        @foreach (var tx in Model.TransactionList)
+                        {
+                            <tr>
+                                <td>@tx.Timestamp.ToLocalTime().ToString("g")</td>
+                                <td>
+                                    <div>@tx.User.Username</div>
+                                    <small class="text-muted">@tx.User.PhoneNumber</small>
+                                </td>
+                                <td>@tx.TargetPhoneNumber</td>
+                                <td>@tx.Amount DZD</td>
+                                <td>
+                                    @{
+                                        var badgeClass = tx.Status switch
+                                        {
+                                            "Success" => "badge-success",
+                                            "Failed" => "badge-danger",
+                                            "Processing" => "badge-warning",
+                                            _ => "badge-secondary"
+                                        };
+                                    }
+                                    <span class="badge @badgeClass">@tx.Status</span>
+                                </td>
+                                <td>
+                                    <span class="d-inline-block text-truncate" style="max-width: 200px;" title="@tx.Result">
+                                        @tx.Result
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center">No transactions found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+}

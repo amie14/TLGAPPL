@@ -1,0 +1,11 @@
+# Visual Studio generated files
+*.suo
+*.user
+.vs/
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Secret files
+service-account-key.json

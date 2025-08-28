@@ -1,0 +1,124 @@
+﻿@page
+@model TLGAPP.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!-- بداية قسم الإحصائيات -->
+<div class="row">
+
+    <!-- بطاقة إجمالي المستخدمين -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Total Users
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalUsers</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بطاقة المستخدمين الموافق عليهم -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Approved Users
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.ApprovedUsers</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بطاقة المستخدمين قيد الانتظار -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Pending Users
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.PendingUsers</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-user-clock fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بطاقة المستخدمين المحظورين -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-danger shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                            Blocked Users
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.BlockedUsers</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-user-slash fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- نهاية قسم الإحصائيات -->
+
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Welcome, Admin!</h1>
+    <p>This is the main dashboard. You can manage users and view transactions from here.</p>
+</div>
+
+
+<!-- إضافة Font Awesome للأيقونات -->
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        /* أنماط مخصصة لبطاقات الإحصائيات */
+        .card .border-left-primary {
+            border-left: .25rem solid #4e73df !important;
+        }
+
+        .card .border-left-success {
+            border-left: .25rem solid #1cc88a !important;
+        }
+
+        .card .border-left-warning {
+            border-left: .25rem solid #f6c23e !important;
+        }
+
+        .card .border-left-danger {
+            border-left: .25rem solid #e74a3b !important;
+        }
+
+        .text-gray-300 {
+            color: #dddfeb !important;
+        }
+
+        .text-gray-800 {
+            color: #5a5c69 !important;
+        }
+    </style>
+}

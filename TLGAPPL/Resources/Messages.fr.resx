@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountPending" xml:space="preserve">
+    <value>Votre compte est en attente d'approbation.</value>
+  </data>
+  <data name="AccountRejected" xml:space="preserve">
+    <value>Votre demande d'inscription a été rejetée.</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Numéro de téléphone ou mot de passe invalide.</value>
+  </data>
+  <data name="LoginSuccess" xml:space="preserve">
+    <value>Connexion réussie.</value>
+  </data>
+  <data name="PhoneNumberExists" xml:space="preserve">
+    <value>Le numéro de téléphone est déjà utilisé.</value>
+  </data>
+  <data name="PhoneNumberPending" xml:space="preserve">
+    <value>Ce numéro de téléphone est déjà en attente d'approbation.</value>
+  </data>
+  <data name="RegistrationResubmitted" xml:space="preserve">
+    <value>La demande d'inscription a été soumise à nouveau.</value>
+  </data>
+  <data name="RegistrationSuccess" xml:space="preserve">
+    <value>Demande d'inscription soumise avec succès.</value>
+  </data>
+  <data name="UsernameExists" xml:space="preserve">
+    <value>Le nom d'utilisateur est déjà utilisé.</value>
+  </data>
+  <data name="UsernamePending" xml:space="preserve">
+    <value>Ce nom d'utilisateur est déjà en attente d'approbation.</value>
+  </data>
+  <data name="EmailExists" xml:space="preserve">
+    <value>Cette adresse e-mail est déjà utilisée.</value>
+  </data>
+  <data name="ForgotPasswordSuccess" xml:space="preserve">
+    <value>Si un compte avec cet e-mail existe, un code de réinitialisation a été envoyé.</value>
+  </data>
+  <data name="InvalidToken" xml:space="preserve">
+    <value>Code invalide ou expiré.</value>
+  </data>
+  <data name="PasswordResetSuccess" xml:space="preserve">
+    <value>Le mot de passe a été réinitialisé avec succès.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Utilisateur non trouvé.</value>
+  </data>
+  <data name="AccountBlocked" xml:space="preserve">
+    <value>Votre compte a été bloqué. Veuillez contacter l'administrateur.</value>
+  </data>
+</root>
